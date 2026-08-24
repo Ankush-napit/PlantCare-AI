@@ -1,0 +1,28 @@
+# Build context hygiene. Without this, Docker uploads the notebooks (40 MB),
+# PlantCare_CNN.zip (169 MB) and Testing_images before the build even starts.
+
+notebooks/
+data/
+Testing_images/
+*.ipynb
+*.zip
+
+**/.venv/
+**/venv/
+**/env/
+**/__pycache__/
+**/*.py[cod]
+
+**/uploads/*
+!**/uploads/.gitkeep
+
+# Milvus Lite runtime lock - stale copies confuse a fresh container
+**/plantcare.db/LOCK
+
+.git/
+.gitignore
+**/.DS_Store
+**/*.log
+.env
+README.md
+docs/
